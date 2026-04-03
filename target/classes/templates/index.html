@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Video Call - Join Room</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f0f2f5; }
+        .container { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { margin-top: 0; }
+        input { padding: 0.5rem; width: 250px; border: 1px solid #ccc; border-radius: 4px; margin-right: 0.5rem; }
+        button { padding: 0.5rem 1rem; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Video Calling App</h1>
+        <p>Enter a room name to join or create a session</p>
+        <form onsubmit="joinRoom(event)">
+            <input type="text" id="roomName" placeholder="Room Name" required>
+            <button type="submit">Join Room</button>
+        </form>
+
+        <div th:if="${not #maps.isEmpty(activeRooms)}" style="margin-top: 2rem; border-top: 1px solid #eee; padding-top: 1rem;">
+            <h3>Active Rooms</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li th:each="entry : ${activeRooms}" style="margin-bottom: 0.75rem; background: #f8f9fa; padding: 0.75rem; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #dee2e6;">
+                    <div>
+                        <a th:href="@{/{name}(name=${entry.key})}" th:text="${entry.key}" style="color: #007bff; text-decoration: none; font-weight: bold; font-size: 1.1rem;">Room Name</a>
+                    </div>
+                    <span style="background: #6c757d; color: white; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.85rem;" th:text="${entry.value + (entry.value == 1 ? ' person' : ' people')}">1 person</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function joinRoom(event) {
+            event.preventDefault();
+            const roomName = document.getElementById('roomName').value;
+            if (roomName) {
+                window.location.href = '/' + encodeURIComponent(roomName);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+com\app\videocall\VideoCallingApplication.class
+com\app\videocall\controller\RoomController.class
+com\app\videocall\handler\SignalingHandler.class
+com\app\videocall\config\WebSocketConfig.class

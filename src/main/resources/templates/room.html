@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Video Call - Room: <span th:text="${roomName}"></span></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body { font-family: sans-serif; background: #202124; color: white; margin: 0; display: flex; flex-direction: column; height: 100vh; }
+        header { padding: 1rem; background: #202124; border-bottom: 1px solid #3c4043; display: flex; justify-content: space-between; align-items: center; }
+        #video-grid { flex-grow: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; padding: 1rem; overflow-y: auto; align-items: center; justify-content: center; }
+        .video-container { position: relative; width: 100%; padding-top: 56.25%; /* 16:9 Aspect Ratio */ background: #3c4043; border-radius: 8px; overflow: hidden; }
+        video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .controls { padding: 1rem; background: #202124; display: flex; justify-content: center; gap: 1rem; border-top: 1px solid #3c4043; }
+        button { padding: 0.75rem 1.5rem; border: none; border-radius: 24px; cursor: pointer; font-weight: bold; transition: background 0.2s; }
+        .btn-red { background: #ea4335; color: white; }
+        .btn-gray { background: #3c4043; color: white; }
+        .btn-blue { background: #1a73e8; color: white; }
+        button:hover { filter: brightness(1.1); }
+        #room-title { margin: 0; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h2 id="room-title">Room: <span th:text="${roomName}"></span></h2>
+        <button class="btn-gray" onclick="copyRoomLink()">Share Link</button>
+    </header>
+
+    <div id="video-grid">
+        <!-- Local and Remote Videos will be added here -->
+    </div>
+
+    <div class="controls">
+        <button id="muteBtn" class="btn-gray" onclick="toggleMute()">Mute</button>
+        <button id="videoBtn" class="btn-gray" onclick="toggleVideo()">Stop Video</button>
+        <button class="btn-red" onclick="leaveRoom()">Leave</button>
+    </div>
+
+    <script th:inline="javascript">
+        const roomName = [[${roomName}]];
+    </script>
+    <script th:src="@{/js/webrtc.js}"></script>
+    <script>
+        function copyRoomLink() {
+            navigator.clipboard.writeText(window.location.href);
+            alert("Room link copied to clipboard!");
+        }
+
+        function leaveRoom() {
+            window.location.href = '/';
+        }
+    </script>
+</body>
+</html>
